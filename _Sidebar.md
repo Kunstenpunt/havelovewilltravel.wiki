@@ -25,8 +25,8 @@ Semantics
 - [[Organisation - Organisation model|Model RelationOrganisationOrganisation]] see also [[Organisation - Organisation semantics|Semantics Relation Type RelationOrganisationOrganisation]]
 
 Merge functionalities
-- [[Concert|Model ConcertsMerge]]
-- [[Concert|Model OrganisationsMerge]]
+- [[Merge Concerts|Model ConcertsMerge]]
+- [[Merge Organisations|Model OrganisationsMerge]]
 
 Automation
 - [[Concert Announcement to Concert|Automatization ConcertAnnouncement to Concert Algorithm]]

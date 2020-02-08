@@ -1,0 +1,1 @@
+a place to describe artist to artist types

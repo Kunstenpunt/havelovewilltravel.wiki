@@ -27,7 +27,31 @@ Semantics
 Merge functionalities
 - [[Merge Concerts|Model ConcertsMerge]]
 - [[Merge Organisations|Model OrganisationsMerge]]
+- [[Merge Locations|Model LocationsMerge]]
 
 Automation
+- [[Venue to Organisation|Automatization Venue to Organsiation Algorithm]]
+- [[Venue to Location|Automatization Venue to Location]]
 - [[Concert Announcement to Concert|Automatization ConcertAnnouncement to Concert Algorithm]]
+- [[Delete concerts and ignore ConcertAnnouncements|Delete concerts and ignore ConcertAnnouncements]]
+- [[Delete concerts and delete ConcertAnnouncements|Delete concerts and delete ConcertAnnouncements]]
 
+QA Lists and procedures
+- Concerts without Organisations
+- Concerts without Artists
+- Organisations without Concerts
+- Concerts with multiple organisations in different locations
+- Organisations without latitude and longitude
+- Organisations without genre
+- Organisations without disambiguation
+- Concerts without latitude and longitude
+- Concerts without genre
+- Concerts without titles
+- Artists without genre
+- Announcements wo/ concert
+- Concerts wo/ announcements
+- Venues wo/ organisation
+- Organisations wo/ venues
+- Organisations without locations
+- Organisations without concerts
+- Cities without countries

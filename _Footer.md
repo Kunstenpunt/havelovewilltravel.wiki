@@ -1,1 +1,1 @@
-[[Kunstenpunt|kunsten.be]]
+[[kunsten.be|Kunstenpunt]]

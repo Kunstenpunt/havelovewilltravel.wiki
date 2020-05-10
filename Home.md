@@ -19,45 +19,47 @@ Future developments should envisage
 - JSON-LD schema in html pages
 - REST-API
 
-This tool is being developed by Tom and Quinten at Kunstenpunt, Belgium. Any help is greatly appreciated.
+This tool is being developed by Tom and Quinten at Kunstenpunt, Belgium. Any help is greatly appreciated. Please reach out to tom (a) kunsten .be. We are looking for experienced coders and quality assurance workers with a lot of knowledge of the Belgian music scene.
 
 # Model philospophy
 
-The model consists of two levels that are intertwined. At the bottom, we have a "low leve" data model that is as close as possible to the data that we can capture from the data providing websites such as Songkick or Bandsintown. At the top, we have a "high level" model that aims to model clean data.
+The model consists of two levels that are intertwined. At the bottom, we have a "low leve" data model that is as close as possible to the [[concertannouncement|Model ConcertAnnouncement]] data that we can capture from the data providing websites such as Songkick or Bandsintown. At the top, we have a "high level" model that aims to model clean data.
 
 ## Low level model
 
 To describe the raw data as it comes in from the gigfinder websites, we only need a very simple model, with at its core, these three entities:
 
-- ConcertAnnouncement: a simplified schema for capturing the temporal information of a concert, and link it to an artist and a venue
-- Artist: basically a copy of a MusicBrainz Artist ID
-- Venue: a string representation of the raw venue information
+- [[ConcertAnnouncement|Model ConcertAnnouncement]]: a simplified schema for capturing the temporal information of a concert, and link it to an artist and a venue
+- [[Artist|Model Artist]]: basically a copy of a MusicBrainz Artist ID
+- [[Venue|Model Venue]]: a string representation of the raw venue information
 
-Hereby, a ConcertAnnouncement is related to one Artist and one Venue, through a ForeignKey Relation.
+Hereby, a [[ConcertAnnouncement|Model ConcertAnnouncement]] is related to one [[Artist|Model Artist]] and one [[Venue|Model Venue]], through a ForeignKey Relation.
 
 ## High level model
 
-To keep track of the source of the low-level ConcertAnnouncements, we need some additional models. The philosophy behind the higher level data model is inspired by Musicbrainz. We work with a number of core entities, and there are relations possible between all core entities.
+To keep track of the source of the low-level [[ConcertAnnouncement|Model ConcertAnnouncement]], we need some additional models. The philosophy behind the higher level data model is inspired by Musicbrainz. We work with a number of core entities, and there are relations possible between all core entities.
 
 The core entities are
-- Artist: which is the same as the Artist model for the low-level data
-- Concert: a thin model for holding temporal information about a concert, and which serves as a crossroads for the relations (see below)
-- Organisation: a model to hold information about venues, festivals, arenas, etc. (these types of organisations are available as Organisation Types)
-- Location: the geographical information
+- [[Artist|Model Artist]]: which is the same as the Artist model for the low-level data
+- [[Concert|Model Concert]]: a thin model for holding temporal information about a concert, and which serves as a crossroads for the relations (see below)
+- [[Organisation|Model Organisation]]: a model to hold information about venues, festivals, arenas, etc. (these types of organisations are available as [[Organisation Types|Model OrganisationType]])
+- [[Location|Model Location]]: the geographical information. For reasons of normalisation, we also employ a [[Country|Model Country]] model.
 
 The core entities are among each other related via seperate tables:
-- RelationArtistArtist: to express artist to artist relations, e.g. type "also performs as"
-- RelationConcertArtist: to express concert to artist relations e.g. type "main artist"
-- RelationConcertOrganisation: to express concert to organisation relations, e.g. type "was held at"
-- RelationConcertConcert: to express concert to concert relations, e.g. type "support of"
+- [[RelationArtistArtist|Model RelationArtistArtist]]: to express artist to artist relations, e.g. type "also performs as"
+- [[RelationConcertArtist|Model RelationConcertArtist]]: to express concert to artist relations e.g. type "main artist"
+- [[RelationConcertOrganisation|RelationConcertOrganisation]]: to express concert to organisation relations, e.g. type "was held at"
+- [[RelationConcertConcert|RelationConcertConcert]]: to express concert to concert relations, e.g. type "support of"
 
 Relations between Concerts and Artists/Organisations contain a field "credited as". This is useful for expressing that an Artist with an "official name" X performs at a certain concert as Y, e.g. "Hi Hawaii" performed a concert as "Geroezemoes".
 
 ## Relation between low and high level models
 
-These two models do not live independently from each other. Several links exist:
+These two models do not live independently from each other. Several links exist, foremost:
 
-- Artist: this model is shared between the two levels and is a first strong link.
+- Artist: this model is shared between the two levels.
+
+Then there are a number of ForeignKey relations:
 - ConcertAnnouncement > Concert: each concertannouncement should be related to exactly one Concert through a foreign key.
 - Venue > Organisation: a venue as reported on the gigfinder website should resolve to exactly one Organisation through a foreign key.
 - Venue > Location: a venue as reported on the gigfinder website should also be related to exactly on Location through a Foreign Key.

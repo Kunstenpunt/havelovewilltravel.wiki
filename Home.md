@@ -19,8 +19,6 @@ Future developments should envisage
 - JSON-LD schema in html pages
 - REST-API
 
-This tool is being developed by Tom and Quinten at Kunstenpunt, Belgium. Any help is greatly appreciated. Please reach out to tom (a) kunsten .be. We are looking for experienced coders and quality assurance workers with a lot of knowledge of the Belgian music scene.
-
 # Model philospophy
 
 The model consists of two levels that are intertwined. At the bottom, we have a "low leve" data model that is as close as possible to the [[concertannouncement|Model ConcertAnnouncement]] data that we can capture from the data providing websites such as Songkick or Bandsintown. At the top, we have a "high level" model that aims to model clean data.

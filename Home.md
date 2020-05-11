@@ -46,22 +46,22 @@ The core entities are
 The core entities are among each other related via seperate tables:
 - [[RelationArtistArtist|Model RelationArtistArtist]]: to express artist to artist relations, e.g. type "also performs as"
 - [[RelationConcertArtist|Model RelationConcertArtist]]: to express concert to artist relations e.g. type "main artist"
-- [[RelationConcertOrganisation|RelationConcertOrganisation]]: to express concert to organisation relations, e.g. type "was held at"
-- [[RelationConcertConcert|RelationConcertConcert]]: to express concert to concert relations, e.g. type "support of"
+- [[RelationConcertOrganisation|Model RelationConcertOrganisation]]: to express concert to organisation relations, e.g. type "was held at"
+- [[RelationConcertConcert|Model RelationConcertConcert]]: to express concert to concert relations, e.g. type "support of"
 
 Relations between Concerts and Artists/Organisations contain a field "credited as". This is useful for expressing that an Artist with an "official name" X performs at a certain concert as Y, e.g. "Hi Hawaii" performed a concert as "Geroezemoes".
 
 ## Relation between low and high level models
 
-These two models do not live independently from each other. Several links exist, foremost:
+These two levels do not live independently from each other. Several links exist, foremost:
 
-- Artist: this model is shared between the two levels.
+- [[Artist|Model Artist]]: this model is shared between the two levels.
 
 Then there are a number of ForeignKey relations:
-- ConcertAnnouncement > Concert: each concertannouncement should be related to exactly one Concert through a foreign key.
-- Venue > Organisation: a venue as reported on the gigfinder website should resolve to exactly one Organisation through a foreign key.
-- Venue > Location: a venue as reported on the gigfinder website should also be related to exactly on Location through a Foreign Key.
-- Organisation > Location: an organisation is located at exactly one Location. The shared relation between an Organisation and a Venue with a Location is helpful for the deduplication automatization, explained elsewhere.
+- [[ConcertAnnouncement|Model ConcertAnnouncement]] > [Concert|Model Concert]]: each concertannouncement should be related to exactly one Concert through a foreign key.
+- [[Venue|Model Venue]] > [[Organisation|Model Organisation]]: a venue as reported on the gigfinder website should resolve to exactly one Organisation through a foreign key.
+- [[Venue|Model Venue]] > [[Location|Model Location]]: a venue as reported on the gigfinder website should also be related to exactly on Location through a Foreign Key.
+- [[Organisation|Model Organisation]] > [[Location|Model Location]]: an organisation is located at exactly one Location. The shared relation between an Organisation and a Venue with a Location is helpful for [[the deduplication automatization, explained elsewhere|]].
 
 # Model documentation
 

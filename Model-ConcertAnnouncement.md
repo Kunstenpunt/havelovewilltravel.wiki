@@ -1,7 +1,7 @@
 # Attributes
 
 ## title
-title = models.CharField(max_length=200)
+`title = models.CharField(max_length=200)`
 
 ### Description
 A concertannouncement has a title, which is typically a text description of the artist(s) and venues where the concert took place. This title is not very important.

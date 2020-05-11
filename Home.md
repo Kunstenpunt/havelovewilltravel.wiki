@@ -69,5 +69,193 @@ Below, you find a simplified ER diagram of the application, which visualizes the
 
 [[https://github.com/Kunstenpunt/havelovewilltravel/blob/master/hlwtadmin.png|ER Diagram]]
 
+The code for this visualisation is as follows:
 
+`Table GigFinder {
+  id int [pk]
+  name varchar
+  base_url varchar
+  api_key varchar
+}
 
+Table Artist {
+  mbid varchar [pk]
+  name varchar
+  disambiguation int
+  include bool
+  genre_id int [ref: > Genre.id]
+}
+
+Table GigFinderUrl {
+  id int [pk]
+  gigfinder_id int [ref: > GigFinder.id]
+  artist_id int [ref: > Artist.mbid]
+  url varchar
+  last_confirmed_by_musicbrainz datetime
+  last_synchronized datetime
+}
+
+Table ConcertAnnouncement {
+  id int [pk]
+  title varchar
+  date date
+  time time
+  gigfinder_id int [ref: > GigFinder.id]
+  raw_venue_id int [ref: > Venue.id]
+  artist_id int [ref: > Artist.mbid]
+  gigfinder_concert_id int
+  concert_id int [ref: > Concert.id]
+  last_seen_on datetime
+  seen_count int
+  
+  ignore bool
+  created_at datetime
+  updated_at datetime
+  latitude float
+  longitude float
+}
+
+Table Venue {
+  id int [pk]
+  raw_venue varchar
+  raw_location varchar
+  organisation_id int [ref: > Organisation.id]
+  non_assignable bool
+}
+
+Table Concert {
+  id int [pk]
+  title varchar
+  date date
+  time time
+  cancelled bool
+  verified bool
+  ignore bool
+  created_at datetime
+  updated_at datetime
+  genre_id int [ref: > Genre.id]
+  latitude float
+  longitude float
+  annotation varchar
+}
+
+Table Organisation {
+  id int [pk]
+  name varchar
+  disambiguation varchar
+  latitude float
+  longitude float
+  location_id int [ref: > Location.id]
+  organisation_type_id int [ref: > OrganisationType.id]
+  start_date datetime
+  start_date_precision int
+  end_date datetime
+  end_date_precision int
+  website varchar
+  verified bool
+  genre_id int [ref: > Genre.id]
+  active bool
+  capacity varchar
+  annotation varchar
+  address varchar
+}
+
+Table OrganisationType {
+  id int [pk]
+  name varchar
+}
+
+Table Location {
+  id int [pk]
+  city varchar
+  zipcode varchar
+  latitude float
+  longitude float
+  country_id int [ref: > Country.id]
+  subcountry varchar
+  verified bool
+}
+
+Table RelationConcertArtist {
+  id int [pk]
+  artist_id int [ref: > Artist.mbid]
+  artist_credited_as varchar
+  concert_id int [ref: > Concert.id]
+  relation_type_id int [ref: > RelationConcertArtistType.id]
+}
+
+Table RelationConcertArtistType {
+  id int [pk]
+  name varchar
+}
+
+Table RelationConcertOrganisation {
+  id int [pk]
+  relation_type_id int [ref: > RelationConcertOrganisationType.id]
+  concert_id int [ref: > Concert.id]
+  organisation_id int [ref: > Organisation.id]
+  organisation_credited_as varchar
+  
+  verified bool
+}
+
+Table RelationConcertOrganisationType {
+  id int [pk]
+  name varchar
+}
+
+Table RelationArtistArtist {
+  artist_a int [ref: > Artist.mbid]
+  artist_b int [ref: > Artist.mbid]
+  start_date date
+  start_date_precision int
+  end_date date
+  end_date_precision int
+  relation_type_id int [ref: > RelationArtistArtistType.id]
+}
+
+Table RelationArtistArtistType {
+  id int [pk]
+  name varchar
+}
+
+Table RelationOrganisationOrganisation {
+  organisation_a int [ref: > Organisation.id]
+  organisation_b int [ref: > Organisation.id]
+  start_date date
+  start_date_precision int
+  end_date date
+  end_date_precision int
+  relation_type_id int [ref: > RelationOrganisationOrganisationType.id]
+}
+
+Table RelationOrganisationOrganisationType {
+  id int [pk]
+  name varchar
+}
+
+Table RelationConcertConcert {
+  concert_a int [ref: > Concert.id]
+  concert_b int [ref: > Concert.id]
+  start_date date
+  start_date_precision int
+  end_date date
+  end_date_precision int
+  relation_type_id int [ref: > RelationConcertConcertType.id]
+}
+
+Table RelationConcertConcertType {
+  id int [pk]
+  name varchar
+}
+
+Table Country {
+  id int [pk]
+  name varchar
+  iso_code varchar
+}
+
+Table Genre {
+  id int [pk]
+  name varchar
+}`

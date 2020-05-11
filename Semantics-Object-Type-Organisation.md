@@ -1,4 +1,4 @@
-Organisation types
+Organisations come in many forms and we propose a typology to identify different types of organisations. Below a list with descriptions.
 
 # Venue
 This is mostly a cover term for organisations that host concerts.

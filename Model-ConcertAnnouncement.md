@@ -13,7 +13,7 @@ None
 If the title string from the concertannouncement source is NaN (or "nan"), the title is replace by a combination of Artist.name "at" Venue.raw_venue
 
 ## artist
-artist = models.ForeignKey("Artist", on_delete=models.PROTECT)
+`artist = models.ForeignKey("Artist", on_delete=models.PROTECT)`
 
 ### Description
 A reference to the Artist to which this announcement is related. Note that when several artists perform at the same concert, that this will generate several concertannouncements, as only one artist can be related to a concertannouncement.
@@ -25,7 +25,7 @@ The [logic for deduplicating Concerts|Automatization ConcertAnnouncement to Conc
 None
 
 ## date
-date = models.DateField()
+`date = models.DateField()`
 
 ### Description
 It is crucial for ConcertAnnouncements to have a date, as this is one of the main characteristics of a Concert. Note that sometimes, dates can be misleading. Especially data coming from Songkick may refer to festivals by a start- and enddate, without providing an exact date of the concert. This vagueness of concertannouncement dates still needs to be modelled.
@@ -37,7 +37,7 @@ The [logic for deduplicating Concerts|Automatization ConcertAnnouncement to Conc
 None
 
 ## time
-time = models.TimeField(null=True, blank=True)
+`time = models.TimeField(null=True, blank=True)`
 
 ### Description
 In some cases, a specific time of a concert is provided. This is rare.
@@ -49,7 +49,7 @@ None
 None
 
 ## gigfinder
-gigfinder = models.ForeignKey("GigFinder", on_delete=models.PROTECT)
+`gigfinder = models.ForeignKey("GigFinder", on_delete=models.PROTECT)`
 
 ### Description
 The gigfinder field keeps track of which gigfinder is the source for the concertannouncement.
@@ -61,7 +61,7 @@ Some names of gigfinders (e.g. www.setlist.fm) are HARD CODED in template logic 
 None
 
 ## gigfinder_concert_id
-gigfinder_concert_id = models.CharField(max_length=250, blank=True, null=True)
+`gigfinder_concert_id = models.CharField(max_length=250, blank=True, null=True)`
 
 ### Description
 As a matter of accountability, we try to keep the ID of the datapoint from the gigfinder, however there is no assurance that this ID is permament on the side of the gigfinder.
@@ -73,7 +73,7 @@ We use this ID to generate a link to the gigfinder, but the persistence of this 
 None
 
 ## concert
-concert = models.ForeignKey("Concert", on_delete=models.PROTECT, blank=True, null=True)
+`concert = models.ForeignKey("Concert", on_delete=models.PROTECT, blank=True, null=True)`
 
 ### Description
 The reference to a concert is a crucial aspect of this application.
@@ -89,7 +89,7 @@ In [[Automatization ConcertAnnouncement to Concert Algorithm]], a masterconcert 
 With [[Delete concerts and ignore ConcertAnnouncements]] and [[Delete concerts and delete ConcertAnnouncements]], the link between a concert and concertannouncement is broken automatically.
 
 ## last_seen_on
-last_seen_on = models.DateField(auto_now=True)
+`last_seen_on = models.DateField(auto_now=True)`
 
 ### Description
 This datefield is used to keep track of the last time a concertannouncement was confirmed from the gigfinder platform. Currently, this implementation is faulty as the last_seen_on field gets incremented with every save, and not only exclusively with automatic updates from the gigfinder platforms.
@@ -101,7 +101,7 @@ This date is used in the frontend to show whether a concertannouncement is still
 This date should only be set by the gigfinder synchronization script, but currently, the value is updated automatically with every save (which is wrong).
 
 ## seen_count
-seen_count = models.IntegerField(default=1)
+`seen_count = models.IntegerField(default=1)`
 
 ### Description
 In combination with the last_seen_on field, this counter should count everytime that the announcement is updated via the synchronisation scripts. However, currently, this value is incremented with every save.
@@ -113,7 +113,7 @@ Some visualisation in the frontend makes use of this counter to decide whether o
 This counter is incremented with every save, but should actually only be incremented with every update via the synchronisation script.
 
 ## raw_venue
-raw_venue = models.ForeignKey("Venue", on_delete=models.PROTECT, blank=True, null=True)
+`raw_venue = models.ForeignKey("Venue", on_delete=models.PROTECT, blank=True, null=True)`
 
 ### Description
 A reference to a string representation of the location of a concert.
@@ -125,7 +125,7 @@ The raw venue object contains a reference to the class organisations, and this l
 None
 
 ## ignore
-ignore = models.BooleanField()
+`ignore = models.BooleanField()`
 
 ### Description
 A boolean that can be set to instruct the application to ignore a certain announcement in automations.
@@ -137,7 +137,7 @@ This blocks the announcement from being considered in the creation of concerts w
 ConcertAnnouncements are set to ignore with the [[Delete concerts and ignore ConcertAnnouncements]] automation.
 
 ## created_at
-created_at = models.DateTimeField(auto_now_add=True)
+`created_at = models.DateTimeField(auto_now_add=True)`
 
 ### Description
 Regular datetimefield for tracking creation moment.
@@ -149,7 +149,7 @@ None
 None
 
 ## updated_at
-updated_at = models.DateTimeField(auto_now=True)
+`updated_at = models.DateTimeField(auto_now=True)`
 
 ### Description
 Regular datetimefield for tracking update moment.
@@ -161,7 +161,7 @@ None
 None
 
 ## latitude
-latitude = models.FloatField(blank=True, null=True)
+`latitude = models.FloatField(blank=True, null=True)`
 
 ### Description
 Gigfinders regularly also send gps coordinates with the concertannouncements, which we subsequently store here.
@@ -173,7 +173,7 @@ GPS coordinates of concertannouncements are used to derive GPS coordinates for c
 None
 
 ## longitude
-longitude = models.FloatField(blank=True, null=True)
+`longitude = models.FloatField(blank=True, null=True)`
 
 ### Description
 Gigfinders regularly also send gps coordinates with the concertannouncements, which we subsequently store here.

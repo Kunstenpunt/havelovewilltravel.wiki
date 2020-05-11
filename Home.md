@@ -58,13 +58,16 @@ These two levels do not live independently from each other. Several links exist,
 - [[Artist|Model Artist]]: this model is shared between the two levels.
 
 Then there are a number of ForeignKey relations:
-- [[ConcertAnnouncement|Model ConcertAnnouncement]] > [Concert|Model Concert]]: each concertannouncement should be related to exactly one Concert through a foreign key.
+- [[ConcertAnnouncement|Model ConcertAnnouncement]] > [[Concert|Model Concert]]: each concertannouncement should be related to exactly one Concert through a foreign key.
 - [[Venue|Model Venue]] > [[Organisation|Model Organisation]]: a venue as reported on the gigfinder website should resolve to exactly one Organisation through a foreign key.
 - [[Venue|Model Venue]] > [[Location|Model Location]]: a venue as reported on the gigfinder website should also be related to exactly on Location through a Foreign Key.
-- [[Organisation|Model Organisation]] > [[Location|Model Location]]: an organisation is located at exactly one Location. The shared relation between an Organisation and a Venue with a Location is helpful for [[the deduplication automatization, explained elsewhere|]].
+- [[Organisation|Model Organisation]] > [[Location|Model Location]]: an organisation is located at exactly one Location. The shared relation between an Organisation and a Venue with a Location is helpful for [[the deduplication automatization, explained elsewhere|Automatization ConcertAnnouncement to Concert Algorithm]].
 
-# Model documentation
+# Model visualisation
+
+Below, you find a simplified ER diagram of the application, which visualizes the structure explained above.
 
 [[https://github.com/Kunstenpunt/havelovewilltravel/blob/master/hlwtadmin.png|ER Diagram]]
+
 
 

@@ -8,21 +8,25 @@ Data model
 - [[GigFinderURL|Model GigFinderUrl]]
 - [[Location|Model Location]]
 - [[Organisation|Model Organisation]]
+- [[Organisation types model|Model OrganisationType]]
 - [[Venue|Model Venue]]
 
 Relations
-- [[Relation Artist - Artist|Model RelationArtistArtist]]
+
 - [[Relation Concert - Artist|Model RelationConcertArtist]]
-- [[Relation Concert - Concert|Model RelationConcertConcert]]
 - [[Relation Concert - Organisation|Model RelationConcertOrganisation]]
+- [[Relation Concert - Concert|Model RelationConcertConcert]]
+- [[Relation Artist - Artist|Model RelationArtistArtist]]
 - [[Relation Organisation - Organisation|Model RelationOrganisationOrganisation]]
 
 Semantics
-- [[Organisation types model|Model OrganisationType]] see also [[Organisation types semantics|Semantics Object Type Organisation]]
-- [[Concert - Organisation model|Model RelationConcertOrganisationType]] see also [[Concert - Organisation semantics|Semantics Relation Type RelationConcertOrganisation]]
-- [[Artist - Artist model|Model RelationArtistArtistType]] see also [[Artist - Artist semantics|Semantics Relation Type RelationArtistArtist]]
-- [[Concert - Concert model|Model RelationConcertConcertType]] see also [[Concert - Concert semantics|Semantics Relation Type RelationConcertConcert]]
-- [[Organisation - Organisation model|Model RelationOrganisationOrganisation]] see also [[Organisation - Organisation semantics|Semantics Relation Type RelationOrganisationOrganisation]]
+- [[Organisation types semantics|Semantics Object Type Organisation]]
+- [[Concert types semantics|Semantics Object Type Concert]]
+- [[Concert - Organisation semantics|Semantics Relation Type RelationConcertOrganisation]]
+- [[Concert - Artist semantics|Semantics Relation Type RelationConcertArtist]]
+- [[Artist - Artist semantics|Semantics Relation Type RelationArtistArtist]]
+- [[Concert - Concert semantics|Semantics Relation Type RelationConcertConcert]]
+- [[Organisation - Organisation semantics|Semantics Relation Type RelationOrganisationOrganisation]]
 
 Merge functionalities
 - [[Merge Concerts|Model ConcertsMerge]]
@@ -37,21 +41,21 @@ Automation
 - [[Delete concerts and delete ConcertAnnouncements|Delete concerts and delete ConcertAnnouncements]]
 
 QA Lists and procedures
-- Concerts without Organisations
-- Concerts without Artists
-- Organisations without Concerts
-- Concerts with multiple organisations in different locations
-- Organisations without latitude and longitude
-- Organisations without genre
-- Organisations without disambiguation
-- Concerts without latitude and longitude
-- Concerts without genre
-- Concerts without titles
-- Artists without genre
-- Announcements wo/ concert
-- Concerts wo/ announcements
-- Venues wo/ organisation
-- Organisations wo/ venues
-- Organisations without locations
-- Organisations without concerts
-- Cities without countries
+- [[Concerts without Organisations]]
+- [[Concerts without Artists]]
+- [[Organisations without Concerts]]
+- [[Concerts with multiple organisations in different locations]]
+- [[Organisations without latitude and longitude]]
+- [[Organisations without genre]]
+- [[Organisations without disambiguation]]
+- [[Concerts without latitude and longitude]]
+- [[Concerts without genre]]
+- [[Concerts without titles]]
+- [[Artists without genre]]
+- [[Announcements wo/ concert]]
+- [[Concerts wo/ announcements]]
+- [[Venues wo/ organisation]]
+- [[Organisations wo/ venues]]
+- [[Organisations without locations]]
+- [[Organisations without concerts]]
+- [[Cities without countries]]

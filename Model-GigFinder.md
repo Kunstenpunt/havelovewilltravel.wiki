@@ -1,1 +1,0 @@
-A place to describe the GigFinder model

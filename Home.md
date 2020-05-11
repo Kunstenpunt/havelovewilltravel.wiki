@@ -71,7 +71,8 @@ Below, you find a simplified ER diagram of the application, which visualizes the
 
 The code for this visualisation is as follows:
 
-```Table GigFinder {
+```
+Table GigFinder {
   id int [pk]
   name varchar
   base_url varchar
@@ -258,4 +259,5 @@ Table Country {
 Table Genre {
   id int [pk]
   name varchar
-}```
+}
+```

@@ -65,6 +65,6 @@ Then there are a number of ForeignKey relations:
 
 # Model documentation
 
-TODO ER Diagram and endpoints via django-extensions
+[[https://github.com/Kunstenpunt/havelovewilltravel/blob/master/hlwtadmin.png|ER Diagram]]
 
 

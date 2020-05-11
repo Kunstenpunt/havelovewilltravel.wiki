@@ -1,4 +1,7 @@
-Relations between organisations
+Relations between organisations are also possible.
 
-- is a stage at (e.g. AB Salon is a stage at Ancienne Belgique, Skate Stage (Pukkelpop) is a stage at Pukkelpop)
-- ...
+# Is a festival stage of
+e.g. Skate Stage (Pukkelpop) is a stage at Pukkelpop)
+
+# Is a subvenue of
+e.g. AB Salon is a subvenue of Ancienne Belgique

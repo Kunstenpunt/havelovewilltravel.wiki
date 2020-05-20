@@ -1,9 +1,9 @@
 Artists sometimes have a specific role in concerts. Below a typology.
 
-# Headliner
+# has as headline
 Some bands are the headline of the bill.
 
-# Support artist
+# has as support act
 Some artists are only there to support the main act.
 
 # ...

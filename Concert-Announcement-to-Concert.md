@@ -2,6 +2,7 @@ The bulk of the rule engine that cleans and deduplicates concert announcements i
 
 The algorithm in pseudo-code:
 
+'''
 1) given a concertannouncement (CA), with a date, an artist and a venue.
 
 (2) if a (non-cancelled) concert (C) exists on the date and with the artist of the CA
@@ -15,3 +16,4 @@ The algorithm in pseudo-code:
   (3.1) if the CA.venue is not related to an organisation
     > create a new organisation and relate it to the CA.venue
   > create a new concert, and relate it to the CA and the organisation related to the CA.venue
+'''

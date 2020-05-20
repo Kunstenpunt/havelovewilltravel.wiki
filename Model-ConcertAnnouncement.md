@@ -36,6 +36,18 @@ The [logic for deduplicating Concerts|Automatization ConcertAnnouncement to Conc
 ### Target of automation
 None
 
+## until_date
+`until_date = models.DateField()`
+
+### Description
+It is crucial for ConcertAnnouncements to have a date, as this is one of the main characteristics of a Concert. Note that sometimes, dates can be misleading. Especially data coming from Songkick may refer to festivals by a start- and enddate, without providing an exact date of the concert.
+
+### Driver of automation
+The [logic for deduplicating Concerts|Automatization ConcertAnnouncement to Concert Algorithm] is supported by the date of the concertannouncement. The until_date can be used to estimate concerts that stem from announcements with approximate days, such as festival announcements from Songkick.
+
+### Target of automation
+None
+
 ## time
 `time = models.TimeField(null=True, blank=True)`
 
@@ -44,6 +56,18 @@ In some cases, a specific time of a concert is provided. This is rare.
 
 ### Driver of automation
 None
+
+### Target of automation
+None
+
+## is_festival
+`is_festival = models.BooleanField()`
+
+### Description
+Songkick returns whether a concert took place at a festival, which often implies that there is a date range. By having this information readily available in a boolean, logic can be developed to handle such imprecise dates.
+
+### Driver of automation
+The [logic for deduplicating Concerts|Automatization ConcertAnnouncement to Concert Algorithm] is supported by the date of the concertannouncement. If the date is approximate, because it shows the period in which a festival ran, this boolean may help to make the automation efficient.
 
 ### Target of automation
 None

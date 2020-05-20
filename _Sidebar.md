@@ -1,3 +1,7 @@
+Pages
+- [[Home]]
+- [[Kunstenpunt]]
+
 Data model
 - [[Concert|Model Concert]]
 - [[Artist|Model Artist]]

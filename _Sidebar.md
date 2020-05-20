@@ -1,4 +1,3 @@
-Pages
 - [[Home]]
 - [[Kunstenpunt]]
 

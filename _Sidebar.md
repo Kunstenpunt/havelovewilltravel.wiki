@@ -24,7 +24,6 @@ Relations
 
 Semantics
 - [[Organisation types semantics|Semantics Object Type Organisation]]
-- [[Concert types semantics|Semantics Object Type Concert]]
 - [[Concert - Organisation semantics|Semantics Relation Type RelationConcertOrganisation]]
 - [[Concert - Artist semantics|Semantics Relation Type RelationConcertArtist]]
 - [[Artist - Artist semantics|Semantics Relation Type RelationArtistArtist]]

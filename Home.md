@@ -67,6 +67,8 @@ Then there are a number of ForeignKey relations:
 
 Below, you find a simplified ER diagram of the application, which visualizes the structure explained above.
 
+TODO: added until_date to concert announcement and concert, and a is_festival boolean to concertannouncement.
+
 [[https://github.com/Kunstenpunt/havelovewilltravel/blob/master/hlwtadmin.png|ER Diagram]]
 
 The code for this visualisation is as follows:

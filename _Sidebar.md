@@ -61,3 +61,6 @@ QA Lists and procedures
 - [[Organisations without locations]]
 - [[Organisations without concerts]]
 - [[Cities without countries]]
+
+Batch operations
+- [[Remove duplicated relations]]

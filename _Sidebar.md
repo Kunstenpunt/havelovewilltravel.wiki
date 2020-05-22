@@ -21,6 +21,7 @@ Relations
 - [[Relation Concert - Concert|Model RelationConcertConcert]]
 - [[Relation Artist - Artist|Model RelationArtistArtist]]
 - [[Relation Organisation - Organisation|Model RelationOrganisationOrganisation]]
+- [[Relation Organisation - External Identifier|Model RelationOrganisationIdentifier]]
 
 Semantics
 - [[Organisation types semantics|Semantics Object Type Organisation]]

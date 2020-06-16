@@ -65,3 +65,6 @@ QA Lists and procedures
 
 Batch operations
 - [[Remove duplicated relations]]
+
+Development
+- [[Keep production db in sync with development db]]

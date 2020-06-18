@@ -1,4 +1,3 @@
-Get data from heroko: 
-heroku run python manage.py dumpdata --natural-foreign --exclude auth.permission --exclude contenttypes --indent 4 -a hlwtadmin > 20200616.json
-
-Loaddata
+Get data from heroko via durability in database.
+pg_restore with
+C:\Program Files\PostgreSQL\12\bin>pg_restore --verbose --clean --no-acl --no-owner -h localhost -U hlwtadmin -d hlwtadmin c:\Users\Tom\Downloads\<file>

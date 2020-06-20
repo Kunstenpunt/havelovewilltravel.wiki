@@ -10,6 +10,12 @@ Explanation...
 
 Example:
 
+## How to model a [[Model Concert]] with several [[Model Artist]]s performing in duo, trio or quartet?
+
+Explanation...
+
+Example
+
 ## How to model a [[Model Concert]] in an unknown [[Model Organisation]]?
 
 Explanation...

@@ -1,4 +1,5 @@
 - [[Home]]
+- [[Data input rules]]
 - [[Kunstenpunt]]
 
 Data model

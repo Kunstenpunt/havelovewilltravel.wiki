@@ -31,7 +31,7 @@ None
 It is crucial for ConcertAnnouncements to have a date, as this is one of the main characteristics of a Concert. Note that sometimes, dates can be misleading. Especially data coming from Songkick may refer to festivals by a start- and enddate, without providing an exact date of the concert. This vagueness of concertannouncement dates still needs to be modelled.
 
 ### Driver of automation
-The [logic for deduplicating Concerts|Automatization ConcertAnnouncement to Concert Algorithm] is supported by the date of the concertannouncement.
+The [[logic for deduplicating Concerts|Automatization ConcertAnnouncement to Concert Algorithm]] is supported by the date of the concertannouncement.
 
 ### Target of automation
 None

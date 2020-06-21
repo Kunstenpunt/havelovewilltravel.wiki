@@ -1,0 +1,1 @@
+The current app is continuously deployed to heroku, and passes a github action to run tests.

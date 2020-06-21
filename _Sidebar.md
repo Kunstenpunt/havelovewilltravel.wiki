@@ -69,3 +69,4 @@ Batch operations
 
 Development
 - [[Keep production db in sync with development db]]
+- [[Continuous Integration with GitHub Actions and Heroku]]
